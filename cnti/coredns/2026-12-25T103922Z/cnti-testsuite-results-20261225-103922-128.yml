@@ -1,0 +1,226 @@
+---
+name: cnti testsuite
+testsuite_version: v2.3.0
+schema_version: 1
+status: passed
+command: /home/runner/.cnti-testsuite/cnti-testsuite cert
+exit_code: 0
+tools:
+  kubescape: 4.0.12
+  kubescape_framework: nsa
+  kubescape_regolibrary: 2.0.38
+  kyverno: 1.19.1
+  kyverno_policies: release-1.19
+  litmus: 3.31.0
+items:
+- name: node_drain
+  status: passed
+  message: 'node_drain passed: 1 node(s) drained, 1 workload(s) rescheduled'
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:39:22.243847643Z"
+  end_time: "2026-12-25T10:39:56.233821220Z"
+  task_runtime: 33.989973577
+  details:
+  - 'Node cnti-testsuite-worker2: 1 pod(s) of 1 workload(s) evicted in 11 s'
+  - 'Deployment/coredns in coredns-cnti: Ready again on another node within 21 s of
+    eviction'
+- name: selinux_options
+  status: passed
+  message: Pods do not set seLinuxOptions
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:39:56.240989571Z"
+  end_time: "2026-12-25T10:39:59.088665528Z"
+  task_runtime: 2.847675957
+- name: container_sock_mounts
+  status: passed
+  message: Container engine daemon sockets are not mounted as volumes
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:39:59.094195823Z"
+  end_time: "2026-12-25T10:39:59.833280813Z"
+  task_runtime: 0.73908499
+- name: privileged_containers
+  status: passed
+  message: No privileged containers
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:39:59.838825484Z"
+  end_time: "2026-12-25T10:39:59.876001395Z"
+  task_runtime: 0.037175911
+- name: cpu_limits
+  status: passed
+  message: Containers have CPU limits set
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:03.530553354Z"
+  end_time: "2026-12-25T10:40:03.531648439Z"
+  task_runtime: 0.001095085
+- name: memory_limits
+  status: passed
+  message: Containers have memory limits set
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:03.536960497Z"
+  end_time: "2026-12-25T10:40:03.538022888Z"
+  task_runtime: 0.001062391
+- name: non_root_containers
+  status: passed
+  message: Containers run as non-root user and group
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:03.543761478Z"
+  end_time: "2026-12-25T10:40:03.544791844Z"
+  task_runtime: 0.001030366
+- name: hostpath_mounts
+  status: passed
+  message: Containers do not have hostPath mounts
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:03.550627157Z"
+  end_time: "2026-12-25T10:40:05.433974989Z"
+  task_runtime: 1.883347832
+- name: latest_tag
+  status: passed
+  message: Container images are not using the latest tag
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:05.448309378Z"
+  end_time: "2026-12-25T10:40:06.185824439Z"
+  task_runtime: 0.737515061
+- name: hostport_not_used
+  status: passed
+  message: HostPort is not used
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:06.193157433Z"
+  end_time: "2026-12-25T10:40:06.232404114Z"
+  task_runtime: 0.039246681
+- name: hardcoded_ip_addresses_in_k8s_runtime_configuration
+  status: passed
+  message: No hard-coded IP addresses found in the runtime K8s configuration
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:06.239898384Z"
+  end_time: "2026-12-25T10:40:06.240427798Z"
+  task_runtime: 0.000529414
+- name: log_output
+  status: passed
+  message: Resources output logs to stdout and stderr
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:06.256141557Z"
+  end_time: "2026-12-25T10:40:06.411273942Z"
+  task_runtime: 0.155132385
+  details:
+  - 'Deployment/coredns in coredns-cnti: logs from coredns-685dfb5757-75v6d'
+- name: single_process_type
+  status: passed
+  message: Only one process type used
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:06.427903965Z"
+  end_time: "2026-12-25T10:40:07.188116623Z"
+  task_runtime: 0.760212658
+  details:
+  - 'Deployment/coredns container coredns: no application process besides PID 1'
+- name: zombie_handled
+  status: failed
+  message: Zombie not handled
+  type: essential
+  points: 0
+  start_time: "2026-12-25T10:40:07.197361662Z"
+  end_time: "2026-12-25T10:40:57.092558135Z"
+  task_runtime: 49.895196473
+  remediation:
+  - Make the PID 1 container process to handle/reap zombie processes; enable process
+    namespace sharing in Kubernetes or use specialized Init system.
+  impacted_resources:
+  - kind: Pod
+    name: coredns-685dfb5757-75v6d
+    namespace: coredns-cnti
+    container: coredns
+    reason: 'process sleep (pid 1105, parent 911) is a zombie: state Z (zombie)'
+- name: sig_term_handled
+  status: passed
+  message: Sig Term handled
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:40:57.104053889Z"
+  end_time: "2026-12-25T10:41:58.995041594Z"
+  task_runtime: 61.890987705
+  details:
+  - 'Checked coredns-685dfb5757-75v6d/coredns: PID 1 1349, judged pid(s) 1349, grace
+    30s: 1349 stopped with SIGTERM'
+- name: specialized_init_system
+  status: failed
+  message: Containers do not use specialized init systems (ভ_ভ) ރ
+  type: essential
+  points: 0
+  start_time: "2026-12-25T10:41:59.427772508Z"
+  end_time: "2026-12-25T10:41:59.921828840Z"
+  task_runtime: 0.494056332
+  remediation:
+  - Use init systems that are purpose-built for containers like tini, dumb-init, catatonit,
+    s6-overlay, gopherd.
+  impacted_resources:
+  - kind: Pod
+    name: coredns-685dfb5757-75v6d
+    namespace: coredns-cnti
+    container: coredns
+    reason: '''/coredns'' as init process'
+- name: liveness
+  status: passed
+  message: All workload resources have at least one container with a liveness probe
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:41:59.948658094Z"
+  end_time: "2026-12-25T10:41:59.987137408Z"
+  task_runtime: 0.038479314
+  details:
+  - 'Deployment/coredns in coredns-cnti: liveness probe on coredns'
+- name: readiness
+  status: passed
+  message: All workload resources have at least one container with a readiness probe
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:41:59.999887822Z"
+  end_time: "2026-12-25T10:42:00.036861860Z"
+  task_runtime: 0.036974038
+  details:
+  - 'Deployment/coredns in coredns-cnti: readiness probe on coredns'
+- name: increase_decrease_capacity
+  status: passed
+  message: Replicas increased to deployed count + 2 and decreased back for 1 resource(s)
+  type: essential
+  points: 100
+  start_time: "2026-12-25T10:42:00.065152190Z"
+  end_time: "2026-12-25T10:43:07.543167584Z"
+  task_runtime: 67.478015394
+  details:
+  - 'Restart after scaling: one pod of each of 1 workload(s) deleted at once; 1 Ready
+    again within 32 s'
+summary:
+  total: 19
+  passed: 17
+  failed: 2
+  skipped: 0
+  na: 0
+  error: 0
+  max_passed: 19
+  essential_passed: 17
+  essential_max_passed: 19
+  points: 1700
+  maximum_points: 1900
+  criteria:
+  - group: cert
+    scope: essential
+    min_passed: 15
+    min_ratio:
+    declared_count: 19
+    max_failed:
+    passed_count: 17
+    max_passed: 19
+    failed_count: 2
+    passed: true
